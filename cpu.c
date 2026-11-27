@@ -36,13 +36,47 @@ static double wrd_to_num(Word w) {
     return value;
 }
 
+static double ord_bin_div(double a,double b) {
+    double val=0;
+    if(b!=0) val=a/b;
+    else error("Can't divide by zero");
+    return val;
+}
+
 static double ord_bin_exe(char c) {
+    double v1=tok_ana();
+    double v2=tok_ana();
+    switch(c) {
+        case '+':
+            return v1+v2;
+        case '-':
+            return v1-v2;
+        case '*':
+            return v1*v2;
+        case '/':
+            return ord_bin_div(v1,v2);
+        default:
+            return 0;
+    }
+}
+
+static double ord_uni_inv(double a) {
+    double val=0;
+    if(a!=0) val=1/a;
+    else error("Zero doesn't has inverse");
+    return val;
 }
 
 static double ord_uni_exe(char c) {
-}
-
-static double ord_exe(char c) {
+    double v1=tok_ana();
+    switch(c) {
+        case 'o':
+            return -v1;
+        case 'i':
+            return ord_uni_inv(v1);
+        default:
+            return 0;
+    }
 }
 
 static double wrd_ana(Word w) {
@@ -63,16 +97,19 @@ static double wrd_ana(Word w) {
         return ord_bin_exe(orden);
     } else {
         error("Word %s not recognised",w);
-    }    
+    }   
+    return 0;
 }
 
-static double tok_ana() {
+double tok_ana() {
     //analiza el token actual
-    Word w;
     double val=0;
-    if(tok_read(&actual,w)) {
-        val=wrd_ana(w);
-    };
+    if(!error_signal) {
+        Word w;
+            if(tok_read(&actual,w)) {
+            val=wrd_ana(w);
+        };
+    }
     return val;  
 }
 
@@ -80,4 +117,9 @@ double tok_exe(struct Token** tok) {
     actual=*tok;
     return tok_ana();
 }
+
+int error_is() {
+    return error_signal;
+}
+
 

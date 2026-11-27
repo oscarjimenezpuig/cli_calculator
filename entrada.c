@@ -89,16 +89,3 @@ Uchar wrd_len(Word w) {
     while(*pw!=EOS) pw++;
     return pw-w;
 }
-
-//Prueba
-
-int main() {
-    Sentence s;
-    snt_in(s);
-    struct Token* tok=snt_sep(s);
-    Word w;
-    while(tok_read(&tok,w)) {
-        printf("%s\n",w);
-    }
-    return 0;
-}

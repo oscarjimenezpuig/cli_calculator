@@ -3,7 +3,7 @@
 # ============================================================
 
 TARGET = calculadora
-SRCS   = entrada.c cpu.c
+SRCS   = entrada.c cpu.c memory.c calcule.c
 
 # Archivo que almacena el tipo de compilación
 # N = normal
