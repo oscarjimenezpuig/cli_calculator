@@ -20,7 +20,7 @@ CC = gcc
 
 CFLAGS = -Wall -Wextra
 LDFLAGS =
-LDLIBS =
+LDLIBS = -lm
 
 # Ejemplos:
 # LDLIBS += -lm

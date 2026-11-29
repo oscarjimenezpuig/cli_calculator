@@ -7,7 +7,6 @@ void mem_set(double v) {
     if(!pmemory) {
         pmemory=memory;
         while(pmemory!=memory+MEMDIM) *pmemory++=0;
-        pmemory=memory;
     }
     if(pmemory==memory+MEMDIM) pmemory=memory;
     *pmemory++=v;
@@ -29,17 +28,17 @@ static void num_prt(double v) {
     }
     if(decimal) {
         psnum--;
-        while(*psnum=='0' && *psnum=='.') {
+        Uchar end=0;
+        while(!end && (*psnum=='0' || (end=(*psnum=='.')))) {
             *psnum=EOS;
-            if(*psnum=='.') break;
-            else psnum--;
+            psnum--;
         }
     }
     printf("%s",snum);
 }           
 
 static void mem_pos_prt(double* pmem) {
-    double val=*(pmem-1);
+    double val=*pmem;
     printf("$%03li ",pmem-memory+1);
     num_prt(val);
     printf("\n");
@@ -58,6 +57,7 @@ void mem_prt() {
             mem_pos_prt(p++);
         }
     }
+    printf("\n");
 }
 
 

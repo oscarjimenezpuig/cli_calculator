@@ -14,10 +14,11 @@ Uchar snt_swp(Sentence s,char d,char o) {
     Uchar chg=0;
     char* ps=s;
     while(*ps!=EOS) {
-        if(*ps++==o) {
+        if(*ps==o) {
             *ps=d;
             ++chg;
         }
+        ps++;
     }
     return chg;
 }
