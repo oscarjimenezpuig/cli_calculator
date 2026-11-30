@@ -80,12 +80,21 @@ static double ord_uni_inv(double a) {
 static double ord_uni_tan(double v1) {
     double val=0;
     double c=cos(v1);
-    if(c==0) error("This tangen doesn't exist");
+    if(c==0) error("This tangent doesn't exist");
     else {
         double s=sin(v1);
         val=s/c;
     }
     return val;
+}
+
+static double ord_uni_arc(char c,double v) {
+    if(v>=-1 &&  v<=1) {
+        if(c=='S') return asin(v);
+        else return acos(v);
+    } else if(c=='S') error("This arcsin doesn't exist");
+    else error("This arccos doesn't exist");
+    return 0;
 }
 
 static double ord_uni_exe(char c) {
@@ -103,19 +112,38 @@ static double ord_uni_exe(char c) {
             return cos(v1);
         case 't':
             return ord_uni_tan(v1);
-            //TODO Arcoseno, arcocoseno y arcotangente
+        case 'S':
+        case 'C':
+            return ord_uni_arc(c,v1);
+        case 'T':
+            return atan(v1);
+        case 'g':
+            return (180.0*v1/PI);
+        case 'r':
+            return (PI*v1/180.0);
         default:
             return 0;
     }
+    //TODO Programar logaritmos
 }
 
-static void ord_zero_exe(char c) {
+static double ord_zero_exe(char c) {
     switch(c) {
-        case 'q':
+        case 'Q':
             quit_signal=1;
-            break;
+            no_mem_signal=1;
+            return 0;
+        case 'P':
+            return PI;
+        case 'E':
+            return EULER;
+        case 'X':
+            mem_clr();
+            no_mem_signal=1;
+            return 0;
+        default:
+            return 0;
     };
-    no_mem_signal=1;
 }
 
 static double wrd_ana(Word w) {
@@ -135,7 +163,7 @@ static double wrd_ana(Word w) {
     } else if (type==2) {
         return ord_bin_exe(orden);
     } else if (type==3) {
-        ord_zero_exe(orden);
+        return ord_zero_exe(orden);
     } else {
         error("Word <%s> not recognised",w);
     }   

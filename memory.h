@@ -16,6 +16,9 @@ extern Memory memory;
 
 // Funciones
 
+void mem_clr();
+//borra toda la memoria
+
 void mem_set(double val);
 //inserta un valor en la posicion de memoria
 

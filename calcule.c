@@ -30,15 +30,14 @@ void clc_prc() {
     double val=tok_exe(&tok);
     if(!error_signal && !no_mem_signal) {
         mem_set(val);
-        clc_beg_prt();
     } else if(!no_mem_signal){
         getchar();
-        clc_beg_prt();
         error_signal=0;
     } else {
         CLR;
         no_mem_signal=0;
     }
+    clc_beg_prt();
 }
 
 int main() {

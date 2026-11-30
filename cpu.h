@@ -7,8 +7,11 @@
 // Constantes
 
 #define ORDB "+-*/^" //todos los signos de las ordenes disponibles binarias
-#define ORDU "oi$sctSCT" //todos los signos de ordenes unarias
-#define ORDZ "q" //todas aquellas operaciones que no necesitan valores
+#define ORDU "oi$sctSCTgr" //todos los signos de ordenes unarias
+#define ORDZ "QPEX" //todas aquellas operaciones que no necesitan valores
+
+#define PI 3.141592653590
+#define EULER 2.718281828459
                     
 //TODO Poner todas las operaciones disponibles y hacer una orden help
 

@@ -3,6 +3,10 @@
 Memory memory;
 static double* pmemory=NULL;
 
+void mem_clr() {
+    pmemory=NULL;
+}
+
 void mem_set(double v) {
     if(!pmemory) {
         pmemory=memory;
